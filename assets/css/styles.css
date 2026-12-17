@@ -262,3 +262,24 @@ h3{font-size:20px;line-height:1.25;margin:0 0 10px}
   .contact-card a,.contact-card div,.contact-card button{display:block}
   .contact-card strong{display:block;text-align:left;margin-top:4px}
 }
+
+/* Weekly livestream schedule */
+#live .timeline span { color:#e0e8f4 }
+#live .schedule-note { margin:20px 0 0; font-size:14px; color:#c5cede }
+#live h2 { font-size:clamp(28px,3.4vw,42px); text-wrap:balance; line-height:1.28 }
+#zone-control { margin-bottom:20px }
+#zone-control label { display:block; font-size:14px; font-weight:700; margin-bottom:4px }
+#live-zone { box-sizing:border-box; width:100%; padding:9px 10px; border:1px solid #bbac8a; border-radius:6px; color:#14213d; background:#fffdf7; font:inherit; line-height:1.5 }
+#live-zone:focus-visible { outline:3px solid #245b9f; outline-offset:2px }
+#live .live-slot strong { font-size:clamp(42px,4vw,54px); margin:6px 0; font-variant-numeric:tabular-nums }
+#live .live-slot p { margin:0 }
+#live .live-slot + .live-slot { margin:16px 0; border-top:1px solid #ded5c1; padding-top:14px }
+#live .live-slot span { color:#835510 }
+#zone-note { font-size:13px; margin:12px 0 18px; overflow-wrap:anywhere }
+@media(max-width:450px) {
+  #live .schedule-panel { padding:20px }
+  #live .schedule-panel a { width:100% }
+}
+
+#live { scroll-margin-top:80px }
+#live .timeline span { text-wrap:pretty }
