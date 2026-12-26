@@ -283,3 +283,62 @@ h3{font-size:20px;line-height:1.25;margin:0 0 10px}
 
 #live { scroll-margin-top:80px }
 #live .timeline span { text-wrap:pretty }
+
+/* Membership plans and sign-up */
+#member, #join, #contact {scroll-margin-top:74px}
+#member h2,#join h2{font-size:clamp(28px,3.1vw,42px);line-height:1.28;text-wrap:balance}
+#member h2{margin:0}
+#member .section-kicker,#join .section-kicker{font-size:14px;color:#855408;margin:0 0 9px}
+#member .section-head>p,#join .section-intro{color:#46536b}
+.plan-layout{display:grid;grid-template-columns:minmax(316px,.85fr) minmax(0,1.5fr);gap:18px}
+.month-offer,.plan-table,.steps{border:1px solid var(--line);border-radius:12px;background:#fff}
+.month-offer{background:var(--ink);border-color:var(--ink);color:#fff;padding:clamp(22px,2.4vw,34px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px}
+.month-offer h3,.steps h3{margin:0;font-size:21px}
+.month-offer h3{color:#ffde85}
+.month-offer p{margin:0;color:#e7edf5}
+.month-offer .month-amount{color:#fff;display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;line-height:1.15}
+.month-amount strong{font-variant-numeric:tabular-nums;font-size:clamp(30px,3.1vw,42px);letter-spacing:-.025em}
+.month-amount span{color:#b9c7de;font-size:15px}
+.month-offer a{margin-top:8px}
+.plan-table{padding:12px 24px}
+.plan-table table{border-spacing:0;border-collapse:collapse;width:100%;font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.plan-table th,.plan-table td{padding:9px 10px;border-bottom:1px solid #e4e7ed;text-align:right}
+.plan-table th:first-child{text-align:left}
+.plan-table thead th,.plan-table .monthly-avg{font-size:14px;color:#526079}
+.plan-table tbody tr:first-child>*{color:#11644e;background:#e7f5ef;font-weight:800}
+.plan-table p,#join .terms-brief{margin:13px 0 5px;color:#4d5b71;font-size:14px}
+#member .include-panel ul{margin:0;padding-left:1.2em}
+#member li{color:#45546c}
+#join .join-actions{margin:24px 0 18px}
+#join .steps{padding:clamp(22px,3vw,38px)}
+.steps ol{list-style:none;counter-reset:signup;padding:0;margin:0}
+.steps li{position:relative;counter-increment:signup;padding:14px 0 0 40px;margin-top:14px;border-top:1px solid #e7e1d6}
+.steps li:before{content:counter(signup,decimal-leading-zero);position:absolute;left:0;top:14px;font-weight:800;color:#966209;font-variant-numeric:tabular-nums}
+.steps p{margin:5px 0 0;color:#48576d;font-size:15px}
+.steps a{margin-top:20px}
+#member a:focus-visible,#join :is(a,button):focus-visible{outline:3px solid #256dbb;outline-offset:4px}
+@media(max-width:1050px){
+  .plan-layout{grid-template-columns:minmax(295px,.8fr) minmax(0,1.4fr)}
+  .month-amount strong{font-size:30px}
+  .plan-table{padding:10px 14px}
+  .plan-table th,.plan-table td{padding:9px 6px}
+}
+@media(max-width:850px){
+  .plan-layout{grid-template-columns:1fr}
+  .month-offer{gap:10px}
+  #member .section-head{gap:10px;margin-bottom:18px}
+  #join .join-grid{gap:20px}
+}
+@media(max-width:520px){
+  .plan-table .monthly-avg{display:none}
+  .plan-table table{font-size:15px}
+  .plan-table th,.plan-table td{padding:8px 4px}
+  .month-offer{padding:22px 19px}
+  .month-offer a,#join .join-actions>*{width:100%}
+  #join .join-actions{margin:16px 0}
+  #member .include-panel{padding:20px;gap:16px}
+  #join .steps{padding:20px}
+  .steps li{padding-left:30px}
+}
+@media(max-width:360px){.month-amount strong{font-size:26px}.plan-table{padding:8px}.plan-table table{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.nav-links a{transition:none}}
