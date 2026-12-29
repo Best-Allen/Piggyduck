@@ -10,16 +10,22 @@ function showToast(message) {
   showToast.timer = window.setTimeout(() => toast.classList.remove('show'), 1600);
 }
 
-navToggle?.addEventListener('click', () => {
-  const open = navLinks?.classList.toggle('open') ?? false;
+function setMenu(open) {
+  navLinks.classList.toggle('open', open);
   navToggle.setAttribute('aria-expanded', String(open));
+  navToggle.setAttribute('aria-label', open ? '关闭导航' : '打开导航');
+}
+
+navToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+document.querySelectorAll('.site-header a').forEach((link) => {
+  link.addEventListener('click', () => setMenu(false));
 });
 
-document.querySelectorAll('.nav-links a').forEach((link) => {
-  link.addEventListener('click', () => {
-    navLinks?.classList.remove('open');
-    navToggle?.setAttribute('aria-expanded', 'false');
-  });
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+    setMenu(false);
+    navToggle.focus();
+  }
 });
 
 document.querySelectorAll('[data-copy]').forEach((control) => {
@@ -29,8 +35,8 @@ document.querySelectorAll('[data-copy]').forEach((control) => {
     try {
       await navigator.clipboard.writeText(value);
       showToast(`已复制：${value}`);
-    } catch (error) {
-      showToast(value);
+    } catch {
+      showToast('请手动复制微信号 ' + value);
     }
   });
 });
@@ -81,4 +87,83 @@ document.querySelectorAll('[data-copy]').forEach((control) => {
   } catch {
     // The static HTML already includes the complete Beijing timetable.
   }
+})();
+
+// The plain link works before the SDK loads, on timeout, and with scripts disabled.
+(() => {
+  const fallback = document.getElementById('monthly-paypal-fallback');
+  const planId = new URL(fallback.href).searchParams.get('plan_id');
+  const container = document.getElementById('paypal-button-container-' + planId);
+  const status = document.getElementById('paypal-status');
+  const success = document.querySelector('.subscription-success');
+  const number = document.getElementById('subscription-id');
+  const copy = document.getElementById('copy-subscription');
+  const unavailable = '订阅按钮未加载，请使用下方官方入口。';
+  const timeout = window.setTimeout(() => useLink(unavailable), 10000);
+
+  function useLink(message) {
+    if (!success.hidden) return;
+    window.clearTimeout(timeout);
+    container.hidden = true;
+    fallback.classList.remove('secondary');
+    status.textContent = message;
+  }
+
+  function onError() {
+    useLink('暂时无法确认订阅结果。请先在 PayPal 核对扣款记录，如已付款请私信鸭鸭，勿重复支付。');
+  }
+
+  function onApprove(data) {
+    const id = data?.subscriptionID;
+    if (typeof id !== 'string' || !id.trim()) return onError();
+    window.clearTimeout(timeout);
+    container.hidden = true;
+    status.textContent = '';
+    fallback.classList.add('secondary');
+    number.textContent = id.trim();
+    success.hidden = false;
+    success.focus();
+  }
+
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(number.textContent);
+      showToast('已复制订阅编号');
+    } catch {
+      window.getSelection()?.selectAllChildren(number);
+      showToast('请手动复制已选中的订阅编号');
+    }
+  });
+
+  async function renderButtons() {
+    if (container.hidden) return;
+    try {
+      const buttons = window.paypal.Buttons({
+        style: { shape: 'pill', color: 'gold', layout: 'vertical', label: 'subscribe' },
+        createSubscription(_data, actions) {
+          return actions.subscription.create({ plan_id: planId });
+        },
+        onApprove,
+        onError,
+        onCancel() {
+          if (success.hidden) status.textContent = '已退出本次订阅流程。如需继续，请先确认未扣款。';
+        }
+      });
+      if (buttons.isEligible && !buttons.isEligible()) return useLink(unavailable);
+      await buttons.render('#' + container.id);
+      if (container.hidden) return;
+      if (!container.childElementCount) return useLink(unavailable);
+      window.clearTimeout(timeout);
+      fallback.classList.add('secondary');
+    } catch {
+      if (!container.hidden) useLink(unavailable);
+    }
+  }
+
+  const sdk = document.createElement('script');
+  sdk.src = 'https://www.paypal.com/sdk/js?client-id=BAAVlbrqU1PBcq91jK6nOqqW3w8ESgJxnJeTuxRFjYXacNiJm-S-HJi8QAeauZZYdNh17UeSeHTV2aJ1HU&vault=true&intent=subscription';
+  sdk.async = true;
+  sdk.onload = renderButtons;
+  sdk.onerror = () => useLink(unavailable);
+  document.head.append(sdk);
 })();
