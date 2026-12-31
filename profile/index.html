@@ -4,14 +4,16 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex" />
-  <meta http-equiv="refresh" content="0; url=../" />
+  <link rel="canonical" href="https://best-allen.github.io/Piggyduck/" />
+  <meta name="referrer" content="no-referrer" />
+  <noscript><meta http-equiv="refresh" content="0; url=../" /></noscript>
   <title>正在跳转到一只居和鸭主页</title>
   <script>
-    const target = `../${window.location.hash || ''}`;
-    window.location.replace(target);
+    // Preserve in-page destinations, discard inbound tracking parameters.
+    window.location.replace("../" + window.location.hash);
   </script>
 </head>
 <body>
-  <p>页面已迁移到更短地址：<a href="../">进入一只居和鸭主页</a></p>
+  <p>页面已迁移。<a href="../">进入一只居和鸭主页</a></p>
 </body>
 </html>
